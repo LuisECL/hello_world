@@ -28,16 +28,51 @@ class MyHomePage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar( title: Text("Hello World!") ),
       // body: Text("Hello World! (again...)"),
-      body: Row( children: <Widget>[TestWidget(), TestWidget(), TestWidget()], ),
+      body: TextInputWidget()
     );
   }
 }
 
-class TestWidget extends StatelessWidget {
-  const TestWidget({super.key});
+class TextInputWidget extends StatefulWidget {
+  const TextInputWidget({super.key});
+
+  @override
+  State<TextInputWidget> createState() => _TextInputWidgetState();
+}
+
+class _TextInputWidgetState extends State<TextInputWidget> {
+  final controller = TextEditingController();
+  String text = "";
+
+  @override
+  void dispose() {
+    super.dispose();
+    controller.dispose();
+  }
+
+  void changeText(String newText) {
+    if (newText == "Hello world!") {
+      controller.clear();
+      text = "";
+    }
+
+    setState(() {
+      text = newText;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
-    return Text("Hello world! (again)");
+    return Column(children: <Widget>[
+      TextField(
+        controller: controller,
+        decoration: InputDecoration(
+            prefixIcon: Icon(Icons.message),
+            labelText: "Type a message:"
+          ),
+        onChanged: (value) => changeText(value),
+      ),
+      Text(text)
+    ],);
   }
 }
